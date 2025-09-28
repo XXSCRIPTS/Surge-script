@@ -7,6 +7,27 @@ DRR["1"]["IgnoreGuiInset"] = true;
 DRR["1"]["ScreenInsets"] = Enum.ScreenInsets.DeviceSafeInsets;
 DRR["1"]["Name"] = [[DrRay]];
 DRR["1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
+--// Background Setup
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local bgGui = Instance.new("ScreenGui")
+bgGui.Name = "CustomBackground"
+bgGui.IgnoreGuiInset = true
+bgGui.ResetOnSpawn = false
+bgGui.Parent = playerGui
+
+local bg = Instance.new("ImageLabel")
+bg.Name = "Background"
+bg.Size = UDim2.new(1, 0, 1, 0)
+bg.Position = UDim2.new(0, 0, 0, 0)
+bg.BackgroundTransparency = 1
+bg.Image = "rbxassetid://94901316602485" -- your custom background
+bg.ImageTransparency = 0.15
+bg.ZIndex = -1
+bg.Parent = bgGui
+
 
 -- DrRay.TopBar
 DRR["2"] = Instance.new("Frame", DRR["1"]);
